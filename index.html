@@ -62,12 +62,32 @@
             transition: all 0.5s ease;
         }
 
+        .lilo {
+            position: absolute;
+            bottom: 20px;
+            right: 70px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            opacity: 0;
+            transform: scale(0.8);
+        }
+
+        .lilo.active {
+            opacity: 1;
+        }
+
         .offerings {
             position: absolute;
             bottom: 20px;
             left: 20px;
             display: flex;
+            flex-direction: column;
             gap: 10px;
+        }
+
+        .offering-type {
+            display: flex;
+            gap: 5px;
         }
 
         .garlic-clove {
@@ -77,21 +97,78 @@
             border-radius: 50% 50% 30% 30%;
             cursor: grab;
             transition: transform 0.2s;
+            position: relative;
         }
 
         .garlic-clove:hover {
             transform: scale(1.1);
         }
 
-        .mood-meter {
+        .flower {
+            width: 40px;
+            height: 40px;
+            cursor: grab;
+            transition: transform 0.2s;
+            position: relative;
+            opacity: 0.5;
+        }
+        
+        .flower.unlocked {
+            opacity: 1;
+        }
+
+        .flower:hover {
+            transform: scale(1.1);
+        }
+
+        .chocolate {
+            width: 40px;
+            height: 30px;
+            background-color: #5d4037;
+            border-radius: 5px;
+            cursor: grab;
+            transition: transform 0.2s;
+            position: relative;
+            opacity: 0.5;
+        }
+        
+        .chocolate.unlocked {
+            opacity: 1;
+        }
+
+        .chocolate:hover {
+            transform: scale(1.1);
+        }
+
+        .meters {
             position: absolute;
             top: 20px;
             right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .meter-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .meter-label {
+            font-size: 0.8rem;
+            color: #ccc;
+        }
+
+        .mood-meter, .romance-meter {
             width: 30px;
-            height: 200px;
+            height: 150px;
             background-color: rgba(255, 255, 255, 0.2);
             border-radius: 15px;
             overflow: hidden;
+            position: relative;
         }
 
         .mood-fill {
@@ -100,6 +177,15 @@
             width: 100%;
             height: 50%;
             background: linear-gradient(to top, #ff0000, #ffcc00);
+            transition: height 0.5s;
+        }
+
+        .romance-fill {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 0%;
+            background: linear-gradient(to top, #ff69b4, #ff1493);
             transition: height 0.5s;
         }
 
@@ -120,6 +206,14 @@
             justify-content: center;
             gap: 15px;
             flex-wrap: wrap;
+        }
+
+        .actions, .romance-actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
         }
 
         button {
@@ -149,6 +243,56 @@
             transform: none;
         }
 
+        .romance-button {
+            background-color: #9c27b0;
+        }
+
+        .romance-button:hover {
+            background-color: #ba68c8;
+        }
+
+        .romance-button.hidden {
+            display: none;
+        }
+
+        .hearts {
+            position: absolute;
+            pointer-events: none;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 24px;
+            color: #ff1493;
+            animation: float-up 2s forwards;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            max-width: 800px;
+            margin-top: 10px;
+            background-color: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 10px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ffcc00;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: #ccc;
+        }
+
+        /* Animations */
         @keyframes shake {
             0%, 100% { transform: translateX(-50%) rotate(0); }
             25% { transform: translateX(-53%) rotate(-5deg); }
@@ -158,6 +302,11 @@
         @keyframes glow {
             0%, 100% { filter: drop-shadow(0 0 5px rgba(255, 204, 0, 0.7)); }
             50% { filter: drop-shadow(0 0 20px rgba(255, 204, 0, 0.9)); }
+        }
+
+        @keyframes romance-glow {
+            0%, 100% { filter: drop-shadow(0 0 5px rgba(255, 20, 147, 0.7)); }
+            50% { filter: drop-shadow(0 0 20px rgba(255, 20, 147, 0.9)); }
         }
 
         @keyframes endOfWorld {
@@ -174,6 +323,11 @@
             90% { opacity: 1; transform: translateX(-50%) translateY(0); }
             100% { opacity: 0; transform: translateX(-50%) translateY(-10px); }
         }
+
+        @keyframes float-up {
+            0% { transform: translateY(0) translateX(0); opacity: 1; }
+            100% { transform: translateY(-100px) translateX(calc(30px - 60px * Math.random())); opacity: 0; }
+        }
         
         .offering-animation {
             position: absolute;
@@ -188,6 +342,10 @@
             animation: glow 2s infinite;
         }
 
+        .romance {
+            animation: romance-glow 2s infinite;
+        }
+
         .world-ending {
             animation: endOfWorld 3s forwards;
         }
@@ -199,79 +357,296 @@
         .dancing {
             animation: shake 0.3s infinite;
         }
+
+        .progress-bar {
+            height: 10px;
+            background-color: rgba(255,255,255,0.2);
+            border-radius: 5px;
+            margin-top: 5px;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            background-color: #ffcc00;
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        .tooltip {
+            position: absolute;
+            background-color: rgba(0,0,0,0.8);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            pointer-events: none;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .achievement {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: rgba(0,0,0,0.8);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-size: 1rem;
+            z-index: 1000;
+            display: none;
+        }
+
+        .achievement.show {
+            display: block;
+            animation: fadeInOut 3s;
+        }
     </style>
 </head>
 <body>
     <div class="container">
         <h1>The Garlic God Demands Tribute</h1>
+        
         <div class="game-area">
             <div class="garlic-god"></div>
             <div class="world"></div>
+            <div class="lilo"></div>
+            
             <div class="offerings">
-                <div class="garlic-clove" draggable="true"></div>
-                <div class="garlic-clove" draggable="true"></div>
-                <div class="garlic-clove" draggable="true"></div>
+                <div class="offering-type garlic-offering">
+                    <div class="garlic-clove" draggable="true"></div>
+                    <div class="garlic-clove" draggable="true"></div>
+                    <div class="garlic-clove" draggable="true"></div>
+                </div>
+                <div class="offering-type flower-offering">
+                    <div class="flower" draggable="true"></div>
+                    <div class="flower" draggable="true"></div>
+                </div>
+                <div class="offering-type chocolate-offering">
+                    <div class="chocolate" draggable="true"></div>
+                </div>
             </div>
-            <div class="mood-meter">
-                <div class="mood-fill"></div>
+            
+            <div class="meters">
+                <div class="meter-container">
+                    <div class="meter-label">Mood</div>
+                    <div class="mood-meter">
+                        <div class="mood-fill"></div>
+                    </div>
+                </div>
+                <div class="meter-container">
+                    <div class="meter-label">Romance</div>
+                    <div class="romance-meter">
+                        <div class="romance-fill"></div>
+                    </div>
+                </div>
             </div>
+            
             <div class="message">The world ends if the Garlic God is displeased! Act quickly!</div>
+            <div class="hearts"></div>
         </div>
+        
         <div class="controls">
-            <button id="pray-button">Pray to the Garlic God</button>
-            <button id="offer-button">Offer Garlic</button>
-            <button id="dance-button">Perform the Garlic Dance</button>
+            <div class="actions">
+                <button id="pray-button">Pray to the Garlic God</button>
+                <button id="offer-button">Offer Garlic</button>
+                <button id="dance-button">Perform the Garlic Dance</button>
+                <button id="summon-lilo" disabled>Summon Lilo</button>
+            </div>
+            <div class="romance-actions">
+                <button id="compliment-button" class="romance-button hidden">Compliment</button>
+                <button id="flirt-button" class="romance-button hidden">Flirt</button>
+                <button id="date-button" class="romance-button hidden">Ask on Date</button>
+            </div>
+        </div>
+        
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-value" id="offerings-count">0</div>
+                <div class="stat-label">Offerings</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value" id="prayers-count">0</div>
+                <div class="stat-label">Prayers</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value" id="dances-count">0</div>
+                <div class="stat-label">Dances</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value" id="romance-level">0</div>
+                <div class="stat-label">Romance Level</div>
+                <div class="progress-bar">
+                    <div class="progress" id="romance-progress"></div>
+                </div>
+            </div>
         </div>
     </div>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            // Elements
-            const garlicGod = document.querySelector('.garlic-god');
-            const world = document.querySelector('.world');
-            const moodFill = document.querySelector('.mood-fill');
-            const message = document.querySelector('.message');
-            const prayButton = document.getElementById('pray-button');
-            const offerButton = document.getElementById('offer-button');
-            const danceButton = document.getElementById('dance-button');
-            const garlicCloves = document.querySelectorAll('.garlic-clove');
-            
-            // Game state
-            let mood = 50; // 0-100, starts at neutral 50
-            let worldEnding = false;
-            let moodDecayInterval;
-            let messages = [
-                "The Garlic God watches you with suspicion...",
-                "Offer tribute to appease the mighty Garlic God!",
-                "The world trembles as the Garlic God's patience wanes!",
-                "The Garlic God seems pleased with your devotion!",
-                "Your offerings have soothed the Garlic God... for now.",
-                "The scent of garlic fills the air. The god is pleased.",
-                "DOOM APPROACHES! The Garlic God is furious!",
-                "The Garlic God smiles upon you. The world is safe... for now."
-            ];
+    <div class="tooltip"></div>
+    <div class="achievement"></div>
 
-            // Initialize SVG elements
-            initializeSVGs();
-            
-            // Start the mood decay
-            startMoodDecay();
-            
-            // Event listeners
-            prayButton.addEventListener('click', prayToGarlicGod);
-            offerButton.addEventListener('click', offerGarlic);
-            danceButton.addEventListener('click', performGarlicDance);
-            garlicGod.addEventListener('click', poke);
-            
-            // Make garlic cloves draggable
-            garlicCloves.forEach(clove => {
-                clove.addEventListener('dragstart', dragStart);
-            });
-            
-            garlicGod.addEventListener('dragover', dragOver);
-            garlicGod.addEventListener('drop', drop);
-            
-            // Functions
+    <script type="module">
+        // Game State Module
+        const GameState = (function() {
+            let state = {
+                mood: 50,                // 0-100, starts at neutral 50
+                romance: 0,              // 0-100, romance level with the garlic god
+                romanceLevel: 0,         // discrete romance level (0-5)
+                worldEnding: false,
+                offerings: 0,            // total offerings count
+                prayers: 0,              // total prayers count
+                dances: 0,               // total dances count
+                liloUnlocked: false,     // whether Lilo helper is unlocked
+                liloActive: false,       // whether Lilo is currently active
+                unlocks: {
+                    flowers: false,      // unlocked at romance level 1
+                    chocolate: false,    // unlocked at romance level 3
+                    compliment: false,   // unlocked at mood > 60
+                    flirt: false,        // unlocked at romance level 2
+                    date: false          // unlocked at romance level 4
+                },
+                achievements: {
+                    firstPrayer: false,
+                    tenOfferings: false,
+                    romanceBegins: false,
+                    loveBlossoms: false,
+                    apocalypseSurvived: false
+                }
+            };
+
+            function updateMood(value) {
+                state.mood = Math.max(0, Math.min(100, value));
+                return state.mood;
+            }
+
+            function updateRomance(value) {
+                state.romance = Math.max(0, Math.min(100, value));
+                
+                // Update romance level based on romance value
+                const newLevel = Math.floor(state.romance / 20);
+                if (newLevel !== state.romanceLevel) {
+                    state.romanceLevel = newLevel;
+                    checkRomanceLevelUnlocks();
+                    return true; // Romance level changed
+                }
+                
+                return false; // No level change
+            }
+
+            function checkRomanceLevelUnlocks() {
+                if (state.romanceLevel >= 1 && !state.unlocks.flowers) {
+                    state.unlocks.flowers = true;
+                    UI.showAchievement("Flowers Unlocked! The Garlic God appreciates beauty.");
+                }
+                
+                if (state.romanceLevel >= 2 && !state.unlocks.flirt) {
+                    state.unlocks.flirt = true;
+                    UI.showAchievement("Flirting Unlocked! Things are getting interesting...");
+                }
+                
+                if (state.romanceLevel >= 3 && !state.unlocks.chocolate) {
+                    state.unlocks.chocolate = true;
+                    UI.showAchievement("Chocolate Unlocked! Even gods have a sweet tooth.");
+                }
+                
+                if (state.romanceLevel >= 4 && !state.unlocks.date) {
+                    state.unlocks.date = true;
+                    UI.showAchievement("Dating Unlocked! Romance is in the air!");
+                }
+                
+                if (state.romanceLevel >= 5 && !state.achievements.loveBlossoms) {
+                    state.achievements.loveBlossoms = true;
+                    UI.showAchievement("True Love! The Garlic God is head over heels for you!");
+                }
+            }
+
+            function incrementOfferings() {
+                state.offerings++;
+                if (state.offerings === 10 && !state.achievements.tenOfferings) {
+                    state.achievements.tenOfferings = true;
+                    UI.showAchievement("Devoted Follower: 10 Offerings Made!");
+                }
+                return state.offerings;
+            }
+
+            function incrementPrayers() {
+                state.prayers++;
+                if (state.prayers === 1 && !state.achievements.firstPrayer) {
+                    state.achievements.firstPrayer = true;
+                    UI.showAchievement("First Prayer: The Garlic God hears you!");
+                }
+                return state.prayers;
+            }
+
+            function incrementDances() {
+                state.dances++;
+                return state.dances;
+            }
+
+            function unlockLilo() {
+                state.liloUnlocked = true;
+                return state.liloUnlocked;
+            }
+
+            function toggleLilo() {
+                state.liloActive = !state.liloActive;
+                return state.liloActive;
+            }
+
+            function getState() {
+                return {...state}; // Return a copy to prevent direct modification
+            }
+
+            return {
+                updateMood,
+                updateRomance,
+                incrementOfferings,
+                incrementPrayers,
+                incrementDances,
+                unlockLilo,
+                toggleLilo,
+                getState
+            };
+        })();
+
+        // UI Module
+        const UI = (function() {
+            // DOM Elements
+            const elements = {
+                garlicGod: document.querySelector('.garlic-god'),
+                world: document.querySelector('.world'),
+                lilo: document.querySelector('.lilo'),
+                moodFill: document.querySelector('.mood-fill'),
+                romanceFill: document.querySelector('.romance-fill'),
+                message: document.querySelector('.message'),
+                offerings: document.getElementById('offerings-count'),
+                prayers: document.getElementById('prayers-count'),
+                dances: document.getElementById('dances-count'),
+                romanceLevel: document.getElementById('romance-level'),
+                romanceProgress: document.getElementById('romance-progress'),
+                tooltip: document.querySelector('.tooltip'),
+                achievement: document.querySelector('.achievement'),
+                gameArea: document.querySelector('.game-area'),
+                container: document.querySelector('.container'),
+                hearts: document.querySelector('.hearts'),
+                // Buttons
+                prayButton: document.getElementById('pray-button'),
+                offerButton: document.getElementById('offer-button'),
+                danceButton: document.getElementById('dance-button'),
+                summonLiloButton: document.getElementById('summon-lilo'),
+                complimentButton: document.getElementById('compliment-button'),
+                flirtButton: document.getElementById('flirt-button'),
+                dateButton: document.getElementById('date-button'),
+                // Offerings
+                garlicCloves: document.querySelectorAll('.garlic-clove'),
+                flowers: document.querySelectorAll('.flower'),
+                chocolates: document.querySelectorAll('.chocolate')
+            };
+
             function initializeSVGs() {
                 // Create SVG for Garlic God
                 const garlicGodSVG = `
@@ -283,10 +658,16 @@
                         <!-- Eyes -->
                         <circle cx="55" cy="70" r="8" fill="#333" />
                         <circle cx="95" cy="70" r="8" fill="#333" />
+                        <!-- Pupils that follow the mouse -->
+                        <circle class="pupil" cx="55" cy="70" r="4" fill="#111" />
+                        <circle class="pupil" cx="95" cy="70" r="4" fill="#111" />
                         <!-- Mouth (changes with mood) -->
-                        <path class="mouth" d="M50,120 Q75,${mood > 50 ? 100 : 140} 100,120" fill="none" stroke="#333" stroke-width="3" />
+                        <path class="mouth" d="M50,120 Q75,100 100,120" fill="none" stroke="#333" stroke-width="3" />
                         <!-- Crown for the God -->
                         <polygon points="45,40 75,20 105,40 95,55 85,40 75,55 65,40 55,55" fill="#ffcc00" />
+                        <!-- Blush marks (only visible when romance is high) -->
+                        <circle class="blush left-blush" cx="40" cy="90" r="10" fill="#ff69b4" opacity="0" />
+                        <circle class="blush right-blush" cx="110" cy="90" r="10" fill="#ff69b4" opacity="0" />
                     </svg>
                 `;
                 
@@ -304,32 +685,53 @@
                     </svg>
                 `;
                 
-                garlicGod.innerHTML = garlicGodSVG;
-                world.innerHTML = worldSVG;
+                // Create SVG for Lilo (helper character)
+                const liloSVG = `
+                    <svg width="80" height="100" viewBox="0 0 80 100">
+                        <!-- Lilo body -->
+                        <ellipse cx="40" cy="60" rx="25" ry="35" fill="#a5d6a7" />
+                        <!-- Lilo head -->
+                        <circle cx="40" cy="30" r="20" fill="#c5e1a5" />
+                        <!-- Eyes -->
+                        <circle cx="30" cy="25" r="5" fill="white" />
+                        <circle cx="50" cy="25" r="5" fill="white" />
+                        <circle cx="30" cy="25" r="2" fill="black" />
+                        <circle cx="50" cy="25" r="2" fill="black" />
+                        <!-- Smile -->
+                        <path d="M30,35 Q40,45 50,35" fill="none" stroke="black" stroke-width="2" />
+                        <!-- Leaf on head -->
+                        <path d="M40,10 Q50,0 60,15 Q45,15 40,10" fill="#81c784" />
+                    </svg>
+                `;
                 
-                updateMood(mood);
+                // Create SVG for flowers
+                const flowerSVG = `
+                    <svg width="40" height="40" viewBox="0 0 40 40">
+                        <!-- Stem -->
+                        <line x1="20" y1="40" x2="20" y2="25" stroke="#2e7d32" stroke-width="2" />
+                        <!-- Petals -->
+                        <circle cx="20" cy="15" r="10" fill="#e91e63" />
+                        <circle cx="10" cy="20" r="8" fill="#ec407a" />
+                        <circle cx="30" cy="20" r="8" fill="#ec407a" />
+                        <circle cx="15" cy="10" r="8" fill="#ec407a" />
+                        <circle cx="25" cy="10" r="8" fill="#ec407a" />
+                        <!-- Center -->
+                        <circle cx="20" cy="15" r="5" fill="#ffc107" />
+                    </svg>
+                `;
+                
+                elements.garlicGod.innerHTML = garlicGodSVG;
+                elements.world.innerHTML = worldSVG;
+                elements.lilo.innerHTML = liloSVG;
+                
+                // Apply flower SVG to all flowers
+                elements.flowers.forEach(flower => {
+                    flower.innerHTML = flowerSVG;
+                });
             }
-            
-            function startMoodDecay() {
-                moodDecayInterval = setInterval(() => {
-                    updateMood(mood - 1);
-                    
-                    // Random messages
-                    if (Math.random() < 0.1) {
-                        const randomMessage = messages[Math.floor(Math.random() * messages.length)];
-                        updateMessage(randomMessage);
-                    }
-                    
-                    // Check if world should end
-                    if (mood <= 0 && !worldEnding) {
-                        endWorld();
-                    }
-                }, 700);
-            }
-            
-            function updateMood(newMood) {
-                mood = Math.max(0, Math.min(100, newMood));
-                moodFill.style.height = `${mood}%`;
+
+            function updateMoodUI(mood) {
+                elements.moodFill.style.height = `${mood}%`;
                 
                 // Update mouth in SVG based on mood
                 const mouth = document.querySelector('.mouth');
@@ -339,76 +741,384 @@
                 
                 // Update visual state
                 if (mood < 30) {
-                    garlicGod.classList.add('angry');
-                    garlicGod.classList.remove('pleased');
+                    elements.garlicGod.classList.add('angry');
+                    elements.garlicGod.classList.remove('pleased', 'romance');
                 } else if (mood > 70) {
-                    garlicGod.classList.add('pleased');
-                    garlicGod.classList.remove('angry');
+                    elements.garlicGod.classList.add('pleased');
+                    elements.garlicGod.classList.remove('angry', 'romance');
                 } else {
-                    garlicGod.classList.remove('angry', 'pleased');
+                    elements.garlicGod.classList.remove('angry', 'pleased', 'romance');
                 }
                 
                 // Background changes with mood
-                document.querySelector('.game-area').style.background = 
+                elements.gameArea.style.background = 
                     `radial-gradient(${mood > 70 ? '#4a6d31' : mood < 30 ? '#6d3131' : '#333'}, #111)`;
+                
+                // Check for romance unlocks based on mood
+                const state = GameState.getState();
+                if (mood > 60 && !state.unlocks.compliment) {
+                    state.unlocks.compliment = true;
+                    showRomanceButton('compliment-button');
+                    showAchievement("Compliments Unlocked! The Garlic God seems interested in you.");
+                }
+            }
+
+            function updateRomanceUI(romance, levelChanged) {
+                elements.romanceFill.style.height = `${romance}%`;
+                
+                // Show visual effects based on romance level
+                const blushElements = document.querySelectorAll('.blush');
+                const state = GameState.getState();
+                
+                blushElements.forEach(blush => {
+                    blush.setAttribute('opacity', state.romanceLevel > 1 ? 
+                        (0.2 * state.romanceLevel) : 0);
+                });
+                
+                if (romance > 70) {
+                    elements.garlicGod.classList.add('romance');
+                } else {
+                    elements.garlicGod.classList.remove('romance');
+                }
+                
+                // Update romance level display
+                elements.romanceLevel.textContent = state.romanceLevel;
+                elements.romanceProgress.style.width = `${romance % 20 * 5}%`;
+                
+                // Unlock romance buttons based on level
+                if (levelChanged) {
+                    updateUnlocks();
+                }
+            }
+
+            function updateStatCounters(state) {
+                elements.offerings.textContent = state.offerings;
+                elements.prayers.textContent = state.prayers;
+                elements.dances.textContent = state.dances;
+            }
+
+            function updateMessage(text) {
+                elements.message.textContent = text;
+                elements.message.style.animation = 'none';
+                setTimeout(() => {
+                    elements.message.style.animation = 'fadeInOut 2s';
+                }, 10);
+            }
+
+            function showTooltip(text, x, y) {
+                elements.tooltip.textContent = text;
+                elements.tooltip.style.left = `${x}px`;
+                elements.tooltip.style.top = `${y}px`;
+                elements.tooltip.style.opacity = '1';
+            }
+
+            function hideTooltip() {
+                elements.tooltip.style.opacity = '0';
+            }
+
+            function showAchievement(text) {
+                elements.achievement.textContent = text;
+                elements.achievement.classList.add('show');
+                setTimeout(() => {
+                    elements.achievement.classList.remove('show');
+                }, 3000);
+            }
+
+            function updateUnlocks() {
+                const state = GameState.getState();
+                
+                // Update offerings availability
+                elements.flowers.forEach(flower => {
+                    if (state.unlocks.flowers) {
+                        flower.classList.add('unlocked');
+                    }
+                });
+                
+                elements.chocolates.forEach(chocolate => {
+                    if (state.unlocks.chocolate) {
+                        chocolate.classList.add('unlocked');
+                    }
+                });
+                
+                // Update romance buttons
+                if (state.unlocks.compliment) {
+                    showRomanceButton('compliment-button');
+                }
+                
+                if (state.unlocks.flirt) {
+                    showRomanceButton('flirt-button');
+                }
+                
+                if (state.unlocks.date) {
+                    showRomanceButton('date-button');
+                }
+                
+                // Update Lilo button
+                if (state.liloUnlocked) {
+                    elements.summonLiloButton.disabled = false;
+                }
+                
+                if (state.liloActive) {
+                    elements.lilo.classList.add('active');
+                } else {
+                    elements.lilo.classList.remove('active');
+                }
+            }
+
+            function showRomanceButton(buttonId) {
+                document.getElementById(buttonId).classList.remove('hidden');
+            }
+
+            function createHearts(x, y, count = 5) {
+                for (let i = 0; i < count; i++) {
+                    const heart = document.createElement('div');
+                    heart.classList.add('heart');
+                    heart.innerHTML = '❤️';
+                    heart.style.left = `${x - 10 + Math.random() * 20}px`;
+                    heart.style.top = `${y - 10 + Math.random() * 20}px`;
+                    
+                    elements.hearts.appendChild(heart);
+                    
+                    // Remove after animation
+                    setTimeout(() => {
+                        heart.remove();
+                    }, 2000);
+                }
+            }
+
+            function createOfferingAnimation(type, startX, startY, endX, endY) {
+                const offering = document.createElement('div');
+                offering.classList.add('offering-animation');
+                
+                switch (type) {
+                    case 'garlic':
+                        offering.classList.add('garlic-clove');
+                        break;
+                    case 'flower':
+                        offering.classList.add('flower');
+                        offering.innerHTML = flowerSVG;
+                        break;
+                    case 'chocolate':
+                        offering.classList.add('chocolate');
+                        break;
+                }
+                
+                elements.gameArea.appendChild(offering);
+                
+                offering.style.position = 'absolute';
+                offering.style.left = `${startX}px`;
+                offering.style.top = `${startY}px`;
+                
+                setTimeout(() => {
+                    offering.style.left = `${endX}px`;
+                    offering.style.top = `${endY}px`;
+                    offering.style.opacity = '0';
+                }, 10);
+                
+                setTimeout(() => {
+                    offering.remove();
+                }, 1000);
+            }
+
+            function endWorldAnimation() {
+                elements.world.classList.add('world-ending');
+                elements.container.classList.add('apocalypse');
+            }
+
+            function resetWorldAnimation() {
+                elements.world.classList.remove('world-ending');
+                elements.container.classList.remove('apocalypse');
+            }
+
+            function disableButton(button, duration) {
+                button.disabled = true;
+                setTimeout(() => {
+                    button.disabled = false;
+                }, duration);
+            }
+
+            function addDanceClass(element) {
+                element.classList.add('dancing');
+                setTimeout(() => {
+                    element.classList.remove('dancing');
+                }, 3000);
+            }
+
+            return {
+                elements,
+                initializeSVGs,
+                updateMoodUI,
+                updateRomanceUI,
+                updateStatCounters,
+                updateMessage,
+                showTooltip,
+                hideTooltip,
+                showAchievement,
+                updateUnlocks,
+                createHearts,
+                createOfferingAnimation,
+                endWorldAnimation,
+                resetWorldAnimation,
+                disableButton,
+                addDanceClass
+            };
+        })();
+
+        // Game Mechanics Module
+        const GameMechanics = (function() {
+            let moodDecayInterval;
+            let liloHelpInterval;
+            
+            const messages = {
+                neutral: [
+                    "The Garlic God watches you with suspicion...",
+                    "Offer tribute to appease the mighty Garlic God!",
+                    "The world trembles as the Garlic God's patience wanes!"
+                ],
+                positive: [
+                    "The Garlic God seems pleased with your devotion!",
+                    "Your offerings have soothed the Garlic God... for now.",
+                    "The scent of garlic fills the air. The god is pleased."
+                ],
+                negative: [
+                    "DOOM APPROACHES! The Garlic God is furious!",
+                    "The Garlic God's anger grows with each passing moment!",
+                    "The earth shakes! The Garlic God demands appeasement!"
+                ],
+                romance: [
+                    "The Garlic God blushes at your attention!",
+                    "Is that... is the Garlic God flirting back?",
+                    "The Garlic God seems to be taking a special interest in you!",
+                    "Love is in the air... and it smells like garlic!"
+                ]
+            };
+            
+            function startGame() {
+                startMoodDecay();
+                setupMouseTracking();
+                
+                // Initial setup
+                UI.updateMoodUI(GameState.getState().mood);
+                UI.updateRomanceUI(GameState.getState().romance);
             }
             
-            function updateMessage(text) {
-                message.textContent = text;
-                message.style.animation = 'none';
-                setTimeout(() => {
-                    message.style.animation = 'fadeInOut 2s';
-                }, 10);
+            function startMoodDecay() {
+                const baseDecayRate = 700; // milliseconds
+                
+                moodDecayInterval = setInterval(() => {
+                    const state = GameState.getState();
+                    
+                    // Decay rate decreases as romance level increases
+                    let decay = 1;
+                    if (state.romanceLevel > 0) {
+                        decay = 1 - (state.romanceLevel * 0.1); // Up to 50% reduction at max level
+                    }
+                    
+                    // Lilo reduces decay when active
+                    if (state.liloActive) {
+                        decay *= 0.5;
+                    }
+                    
+                    UI.updateMoodUI(GameState.updateMood(state.mood - decay));
+                    
+                    // Random messages
+                    if (Math.random() < 0.1) {
+                        const messageType = state.mood > 70 ? 'positive' : 
+                                           state.mood < 30 ? 'negative' : 'neutral';
+                        const randomMessage = messages[messageType][Math.floor(Math.random() * messages[messageType].length)];
+                        UI.updateMessage(randomMessage);
+                    }
+                    
+                    // Romance message if romance is high
+                    if (state.romance > 50 && Math.random() < 0.05) {
+                        const randomMessage = messages.romance[Math.floor(Math.random() * messages.romance.length)];
+                        UI.updateMessage(randomMessage);
+                    }
+                    
+                    // Check if world should end
+                    if (state.mood <= 0 && !state.worldEnding) {
+                        endWorld();
+                    }
+                }, baseDecayRate);
+            }
+            
+            function setupMouseTracking() {
+                // Make pupils follow cursor
+                document.addEventListener('mousemove', (e) => {
+                    const pupils = document.querySelectorAll('.pupil');
+                    const godRect = UI.elements.garlicGod.getBoundingClientRect();
+                    const godCenterX = godRect.left + godRect.width / 2;
+                    const godCenterY = godRect.top + godRect.height / 2;
+                    
+                    const angle = Math.atan2(e.clientY - godCenterY, e.clientX - godCenterX);
+                    const distance = Math.min(3, Math.sqrt(
+                        Math.pow(e.clientX - godCenterX, 2) + 
+                        Math.pow(e.clientY - godCenterY, 2)
+                    ) / 30);
+                    
+                    pupils.forEach(pupil => {
+                        const baseX = pupil.cx.baseVal.value;
+                        const baseY = pupil.cy.baseVal.value;
+                        
+                        pupil.setAttribute('cx', baseX + Math.cos(angle) * distance);
+                        pupil.setAttribute('cy', baseY + Math.sin(angle) * distance);
+                    });
+                });
             }
             
             function prayToGarlicGod() {
                 const moodIncrease = Math.floor(Math.random() * 10) + 5;
-                updateMood(mood + moodIncrease);
-                updateMessage("Your prayers echo through the realm. The Garlic God is listening.");
+                UI.updateMoodUI(GameState.updateMood(GameState.getState().mood + moodIncrease));
+                UI.updateMessage("Your prayers echo through the realm. The Garlic God is listening.");
+                GameState.incrementPrayers();
+                
+                // Small chance to increase romance
+                if (Math.random() < 0.3) {
+                    const romanceLevelChanged = UI.updateRomanceUI(
+                        GameState.updateRomance(GameState.getState().romance + 2)
+                    );
+                    if (romanceLevelChanged) {
+                        UI.updateMessage("The Garlic God seems to be taking a special interest in your devotion!");
+                    }
+                }
+                
+                // Very small chance to unlock Lilo
+                if (Math.random() < 0.05 && !GameState.getState().liloUnlocked) {
+                    GameState.unlockLilo();
+                    UI.updateUnlocks();
+                    UI.showAchievement("Lilo the Helper unlocked! Summon them to slow the Garlic God's mood decay.");
+                }
+                
+                // Update stats
+                UI.updateStatCounters(GameState.getState());
                 
                 // Disable button temporarily
-                prayButton.disabled = true;
-                setTimeout(() => {
-                    prayButton.disabled = false;
-                }, 3000);
+                UI.disableButton(UI.elements.prayButton, 3000);
             }
             
             function offerGarlic() {
                 const moodIncrease = Math.floor(Math.random() * 15) + 10;
-                updateMood(mood + moodIncrease);
-                updateMessage("The scent of fresh garlic pleases the deity. The world feels safer.");
+                UI.updateMoodUI(GameState.updateMood(GameState.getState().mood + moodIncrease));
+                UI.updateMessage("The scent of fresh garlic pleases the deity. The world feels safer.");
+                GameState.incrementOfferings();
                 
                 // Create offering animation
-                const offering = document.createElement('div');
-                offering.classList.add('garlic-clove', 'offering-animation');
-                document.querySelector('.game-area').appendChild(offering);
+                const buttonRect = UI.elements.offerButton.getBoundingClientRect();
+                const godRect = UI.elements.garlicGod.getBoundingClientRect();
                 
-                // Position it at the button
-                const buttonRect = offerButton.getBoundingClientRect();
-                const gameRect = document.querySelector('.game-area').getBoundingClientRect();
+                UI.createOfferingAnimation(
+                    'garlic', 
+                    buttonRect.left + buttonRect.width/2, 
+                    buttonRect.top, 
+                    godRect.left + godRect.width/2, 
+                    godRect.top + godRect.height/2
+                );
                 
-                offering.style.position = 'absolute';
-                offering.style.left = `${buttonRect.left - gameRect.left + buttonRect.width/2 - 20}px`;
-                offering.style.bottom = '0';
-                
-                // Animate it to the god
-                setTimeout(() => {
-                    offering.style.left = '50%';
-                    offering.style.transform = 'translateX(-50%)';
-                    offering.style.bottom = '60%';
-                    offering.style.opacity = '0';
-                }, 10);
-                
-                // Remove it after animation
-                setTimeout(() => {
-                    offering.remove();
-                }, 1000);
+                // Update stats
+                UI.updateStatCounters(GameState.getState());
                 
                 // Disable button temporarily
-                offerButton.disabled = true;
-                setTimeout(() => {
-                    offerButton.disabled = false;
-                }, 3000);
+                UI.disableButton(UI.elements.offerButton, 3000);
             }
             
             function performGarlicDance() {
@@ -416,122 +1126,452 @@
                     Math.floor(Math.random() * 20) + 15 : // 70% chance of big success
                     -Math.floor(Math.random() * 10) - 5;  // 30% chance of failure
                     
-                updateMood(mood + moodChange);
+                UI.updateMoodUI(GameState.updateMood(GameState.getState().mood + moodChange));
+                GameState.incrementDances();
                 
                 if (moodChange > 0) {
-                    updateMessage("Your enthusiastic garlic dance brings joy to the Garlic God!");
-                    danceButton.classList.add('dancing');
+                    UI.updateMessage("Your enthusiastic garlic dance brings joy to the Garlic God!");
+                    UI.addDanceClass(UI.elements.danceButton);
+                    
+                    // Good dance increases romance
+                    const romanceLevelChanged = UI.updateRomanceUI(
+                        GameState.updateRomance(GameState.getState().romance + 5)
+                    );
+                    if (romanceLevelChanged) {
+                        UI.createHearts(
+                            UI.elements.garlicGod.getBoundingClientRect().left + 75,
+                            UI.elements.garlicGod.getBoundingClientRect().top + 80
+                        );
+                    }
                 } else {
-                    updateMessage("The Garlic God is not impressed with your dance moves...");
+                    UI.updateMessage("The Garlic God is not impressed with your dance moves...");
                 }
                 
+                // Update stats
+                UI.updateStatCounters(GameState.getState());
+                
                 // Disable button temporarily
-                danceButton.disabled = true;
-                setTimeout(() => {
-                    danceButton.disabled = false;
-                    danceButton.classList.remove('dancing');
-                }, 3000);
+                UI.disableButton(UI.elements.danceButton, 3000);
             }
             
-            function poke() {
+            function complimentGarlicGod() {
+                UI.updateMessage("\"Your bulbs are looking particularly plump today, oh Garlic God!\"");
+                
+                const romanceIncrease = Math.floor(Math.random() * 5) + 5;
+                const romanceLevelChanged = UI.updateRomanceUI(
+                    GameState.updateRomance(GameState.getState().romance + romanceIncrease)
+                );
+                
+                if (romanceLevelChanged) {
+                    UI.createHearts(
+                        UI.elements.garlicGod.getBoundingClientRect().left + 75,
+                        UI.elements.garlicGod.getBoundingClientRect().top + 80
+                    );
+                }
+                
+                // Also improves mood a little
+                UI.updateMoodUI(GameState.updateMood(GameState.getState().mood + 3));
+                
+                // Disable button temporarily
+                UI.disableButton(UI.elements.complimentButton, 2000);
+            }
+            
+            function flirtWithGarlicGod() {
+                UI.updateMessage("\"Is it hot in here or is it just your divine garlicky presence?\"");
+                
+                const romanceIncrease = Math.floor(Math.random() * 8) + 7;
+                const romanceLevelChanged = UI.updateRomanceUI(
+                    GameState.updateRomance(GameState.getState().romance + romanceIncrease)
+                );
+                
+                if (romanceLevelChanged || Math.random() < 0.3) {
+                    UI.createHearts(
+                        UI.elements.garlicGod.getBoundingClientRect().left + 75,
+                        UI.elements.garlicGod.getBoundingClientRect().top + 80,
+                        8
+                    );
+                }
+                
+                // Also improves mood
+                UI.updateMoodUI(GameState.updateMood(GameState.getState().mood + 5));
+                
+                // Disable button temporarily
+                UI.disableButton(UI.elements.flirtButton, 2000);
+            }
+            
+            function askOnDate() {
+                UI.updateMessage("\"Would you like to go on a date with me, oh aromatic deity?\"");
+                
+                const romanceIncrease = Math.floor(Math.random() * 10) + 10;
+                const romanceLevelChanged = UI.updateRomanceUI(
+                    GameState.updateRomance(GameState.getState().romance + romanceIncrease)
+                );
+                
+                if (romanceLevelChanged || Math.random() < 0.5) {
+                    UI.createHearts(
+                        UI.elements.garlicGod.getBoundingClientRect().left + 75,
+                        UI.elements.garlicGod.getBoundingClientRect().top + 80,
+                        12
+                    );
+                    
+                    setTimeout(() => {
+                        UI.updateMessage("The Garlic God blushes deeply... That's a yes!");
+                    }, 1500);
+                }
+                
+                // Big mood boost
+                UI.updateMoodUI(GameState.updateMood(GameState.getState().mood + 15));
+                
+                // Disable button temporarily
+                UI.disableButton(UI.elements.dateButton, 5000);
+            }
+            
+            function summonLilo() {
+                const state = GameState.getState();
+                const newState = GameState.toggleLilo();
+                UI.updateUnlocks();
+                
+                if (newState) {
+                    UI.updateMessage("Lilo appears! They'll help slow the Garlic God's mood decay.");
+                    
+                    // Start Lilo's automatic contributions
+                    liloHelpInterval = setInterval(() => {
+                        if (Math.random() < 0.3) {
+                            const boost = Math.floor(Math.random() * 3) + 1;
+                            UI.updateMoodUI(GameState.updateMood(GameState.getState().mood + boost));
+                            
+                            // Visual feedback
+                            const liloRect = UI.elements.lilo.getBoundingClientRect();
+                            const godRect = UI.elements.garlicGod.getBoundingClientRect();
+                            
+                            UI.createOfferingAnimation(
+                                'garlic', 
+                                liloRect.left + liloRect.width/2, 
+                                liloRect.top + liloRect.height/3, 
+                                godRect.left + godRect.width/2, 
+                                godRect.top + godRect.height/2
+                            );
+                        }
+                    }, 5000);
+                } else {
+                    UI.updateMessage("Lilo vanishes to take a break.");
+                    clearInterval(liloHelpInterval);
+                }
+            }
+            
+            function pokeGarlicGod() {
                 // Random mood change when poking the god
                 const randomChange = Math.random() < 0.3 ? 
                     Math.floor(Math.random() * 10) + 5 : // 30% chance of pleasing
                     -Math.floor(Math.random() * 15) - 5; // 70% chance of angering
                 
-                updateMood(mood + randomChange);
+                UI.updateMoodUI(GameState.updateMood(GameState.getState().mood + randomChange));
                 
                 if (randomChange > 0) {
-                    updateMessage("The Garlic God enjoys your gentle touch!");
+                    UI.updateMessage("The Garlic God enjoys your gentle touch!");
+                    
+                    // Small chance to increase romance
+                    if (Math.random() < 0.2) {
+                        const romanceLevelChanged = UI.updateRomanceUI(
+                            GameState.updateRomance(GameState.getState().romance + 2)
+                        );
+                        if (romanceLevelChanged) {
+                            UI.createHearts(
+                                UI.elements.garlicGod.getBoundingClientRect().left + 75,
+                                UI.elements.garlicGod.getBoundingClientRect().top + 80
+                            );
+                        }
+                    }
                 } else {
-                    updateMessage("How DARE you poke the mighty Garlic God?!");
-                    garlicGod.classList.add('angry');
+                    UI.updateMessage("How DARE you poke the mighty Garlic God?!");
+                    UI.elements.garlicGod.classList.add('angry');
                     setTimeout(() => {
-                        if (mood >= 30) garlicGod.classList.remove('angry');
+                        if (GameState.getState().mood >= 30) {
+                            UI.elements.garlicGod.classList.remove('angry');
+                        }
                     }, 2000);
                 }
             }
             
+            function handleDraggedOffering(offeringType, startX, startY) {
+                const state = GameState.getState();
+                let moodIncrease = 0;
+                let romanceIncrease = 0;
+                let messageText = "";
+                
+                switch (offeringType) {
+                    case 'garlic':
+                        moodIncrease = Math.floor(Math.random() * 20) + 10;
+                        romanceIncrease = Math.floor(Math.random() * 3) + 1;
+                        messageText = "A personal offering of garlic! The Garlic God is deeply pleased!";
+                        break;
+                    case 'flower':
+                        moodIncrease = Math.floor(Math.random() * 10) + 5;
+                        romanceIncrease = Math.floor(Math.random() * 8) + 5;
+                        messageText = "Flowers! How romantic! The Garlic God is charmed!";
+                        break;
+                    case 'chocolate':
+                        moodIncrease = Math.floor(Math.random() * 15) + 8;
+                        romanceIncrease = Math.floor(Math.random() * 12) + 8;
+                        messageText = "Chocolate! The Garlic God savors this sweet gift with delight!";
+                        break;
+                }
+                
+                UI.updateMoodUI(GameState.updateMood(state.mood + moodIncrease));
+                const romanceLevelChanged = UI.updateRomanceUI(
+                    GameState.updateRomance(state.romance + romanceIncrease)
+                );
+                
+                if (romanceLevelChanged || (offeringType !== 'garlic' && Math.random() < 0.6)) {
+                    UI.createHearts(
+                        UI.elements.garlicGod.getBoundingClientRect().left + 75,
+                        UI.elements.garlicGod.getBoundingClientRect().top + 80,
+                        offeringType === 'chocolate' ? 10 : 5
+                    );
+                }
+                
+                UI.updateMessage(messageText);
+                GameState.incrementOfferings();
+                UI.updateStatCounters(GameState.getState());
+                
+                // Create animation for the offering
+                const godRect = UI.elements.garlicGod.getBoundingClientRect();
+                UI.createOfferingAnimation(
+                    offeringType,
+                    startX,
+                    startY,
+                    godRect.left + godRect.width/2,
+                    godRect.top + godRect.height/2
+                );
+            }
+            
             function endWorld() {
-                worldEnding = true;
+                state.worldEnding = true;
                 clearInterval(moodDecayInterval);
+                if (liloHelpInterval) clearInterval(liloHelpInterval);
                 
-                world.classList.add('world-ending');
-                updateMessage("THE GARLIC GOD IS DISPLEASED! THE WORLD ENDS!");
-                
-                // Shake everything
-                document.querySelector('.container').classList.add('apocalypse');
+                UI.endWorldAnimation();
+                UI.updateMessage("THE GARLIC GOD IS DISPLEASED! THE WORLD ENDS!");
                 
                 // Reset game after animation completes
                 setTimeout(resetGame, 4000);
             }
             
             function resetGame() {
-                worldEnding = false;
-                world.classList.remove('world-ending');
-                document.querySelector('.container').classList.remove('apocalypse');
-                updateMood(50);
-                updateMessage("The Garlic God grants you another chance. Don't waste it!");
-                startMoodDecay();
-            }
-            
-            // Drag and drop functions
-            function dragStart(e) {
-                e.dataTransfer.setData('text/plain', 'garlic');
-                e.target.classList.add('dragging');
-            }
-            
-            function dragOver(e) {
-                e.preventDefault();
-                e.dataTransfer.dropEffect = 'move';
-            }
-            
-            function drop(e) {
-                e.preventDefault();
-                const data = e.dataTransfer.getData('text/plain');
+                const state = GameState.getState();
+                state.worldEnding = false;
                 
-                if (data === 'garlic') {
-                    const moodIncrease = Math.floor(Math.random() * 20) + 10;
-                    updateMood(mood + moodIncrease);
-                    updateMessage("A personal offering! The Garlic God is deeply pleased!");
-                    
-                    // Create a new garlic clove to replace the dragged one
-                    const draggingClove = document.querySelector('.dragging');
-                    if (draggingClove) {
-                        draggingClove.classList.remove('dragging');
-                        
-                        // Animate the clove to the god then disappear
-                        const godRect = garlicGod.getBoundingClientRect();
-                        const cloveRect = draggingClove.getBoundingClientRect();
-                        
-                        draggingClove.style.position = 'absolute';
-                        draggingClove.style.top = `${cloveRect.top}px`;
-                        draggingClove.style.left = `${cloveRect.left}px`;
-                        draggingClove.style.transition = 'all 0.5s ease';
-                        draggingClove.style.zIndex = '1000';
-                        
-                        setTimeout(() => {
-                            draggingClove.style.top = `${godRect.top + godRect.height/2}px`;
-                            draggingClove.style.left = `${godRect.left + godRect.width/2}px`;
-                            draggingClove.style.transform = 'scale(0.5)';
-                            draggingClove.style.opacity = '0';
-                        }, 10);
-                        
-                        setTimeout(() => {
-                            const newClove = document.createElement('div');
-                            newClove.classList.add('garlic-clove');
-                            newClove.setAttribute('draggable', 'true');
-                            newClove.addEventListener('dragstart', dragStart);
-                            
-                            document.querySelector('.offerings').appendChild(newClove);
-                            draggingClove.remove();
-                        }, 500);
-                    }
+                UI.resetWorldAnimation();
+                UI.updateMoodUI(GameState.updateMood(50));
+                UI.updateMessage("The Garlic God grants you another chance. Don't waste it!");
+                
+                if (!state.achievements.apocalypseSurvived) {
+                    state.achievements.apocalypseSurvived = true;
+                    UI.showAchievement("Apocalypse Survived: The world was reborn!");
+                }
+                
+                startMoodDecay();
+                
+                if (state.liloActive) {
+                    // Restart Lilo's help
+                    summonLilo();
                 }
             }
+            
+            return {
+                startGame,
+                prayToGarlicGod,
+                offerGarlic,
+                performGarlicDance,
+                complimentGarlicGod,
+                flirtWithGarlicGod,
+                askOnDate,
+                summonLilo,
+                pokeGarlicGod,
+                handleDraggedOffering
+            };
+        })();
+
+        // Event Handlers Module
+        const EventHandlers = (function() {
+            function initializeEventListeners() {
+                // Button events
+                UI.elements.prayButton.addEventListener('click', GameMechanics.prayToGarlicGod);
+                UI.elements.offerButton.addEventListener('click', GameMechanics.offerGarlic);
+                UI.elements.danceButton.addEventListener('click', GameMechanics.performGarlicDance);
+                UI.elements.summonLiloButton.addEventListener('click', GameMechanics.summonLilo);
+                UI.elements.complimentButton.addEventListener('click', GameMechanics.complimentGarlicGod);
+                UI.elements.flirtButton.addEventListener('click', GameMechanics.flirtWithGarlicGod);
+                UI.elements.dateButton.addEventListener('click', GameMechanics.askOnDate);
+                
+                // Interaction events
+                UI.elements.garlicGod.addEventListener('click', GameMechanics.pokeGarlicGod);
+                
+                // Tooltip events for all interactive elements
+                setupTooltips();
+                
+                // Drag and drop setup
+                setupDragAndDrop();
+            }
+            
+            function setupTooltips() {
+                // Add tooltips to main buttons
+                UI.elements.prayButton.addEventListener('mouseenter', (e) => {
+                    UI.showTooltip("Pray to boost the Garlic God's mood", e.clientX, e.clientY - 30);
+                });
+                UI.elements.prayButton.addEventListener('mouseleave', UI.hideTooltip);
+                
+                UI.elements.offerButton.addEventListener('mouseenter', (e) => {
+                    UI.showTooltip("Offer garlic to significantly improve mood", e.clientX, e.clientY - 30);
+                });
+                UI.elements.offerButton.addEventListener('mouseleave', UI.hideTooltip);
+                
+                UI.elements.danceButton.addEventListener('mouseenter', (e) => {
+                    UI.showTooltip("Dance for big mood boost (with small chance of failure)", e.clientX, e.clientY - 30);
+                });
+                UI.elements.danceButton.addEventListener('mouseleave', UI.hideTooltip);
+                
+                UI.elements.summonLiloButton.addEventListener('mouseenter', (e) => {
+                    UI.showTooltip("Summon Lilo to help slow mood decay", e.clientX, e.clientY - 30);
+                });
+                UI.elements.summonLiloButton.addEventListener('mouseleave', UI.hideTooltip);
+                
+                // Romance buttons
+                UI.elements.complimentButton.addEventListener('mouseenter', (e) => {
+                    UI.showTooltip("Compliment to increase romance level", e.clientX, e.clientY - 30);
+                });
+                UI.elements.complimentButton.addEventListener('mouseleave', UI.hideTooltip);
+                
+                UI.elements.flirtButton.addEventListener('mouseenter', (e) => {
+                    UI.showTooltip("Flirt to significantly boost romance", e.clientX, e.clientY - 30);
+                });
+                UI.elements.flirtButton.addEventListener('mouseleave', UI.hideTooltip);
+                
+                UI.elements.dateButton.addEventListener('mouseenter', (e) => {
+                    UI.showTooltip("Ask the Garlic God on a date for major romance boost", e.clientX, e.clientY - 30);
+                });
+                UI.elements.dateButton.addEventListener('mouseleave', UI.hideTooltip);
+                
+                // Garlic God tooltip
+                UI.elements.garlicGod.addEventListener('mouseenter', (e) => {
+                    UI.showTooltip("Click to poke the Garlic God (risky!)", e.clientX, e.clientY - 30);
+                });
+                UI.elements.garlicGod.addEventListener('mouseleave', UI.hideTooltip);
+                
+                // Offerings tooltips
+                const setupOfferingTooltip = (element, text) => {
+                    element.addEventListener('mouseenter', (e) => {
+                        UI.showTooltip(text, e.clientX, e.clientY - 30);
+                    });
+                    element.addEventListener('mouseleave', UI.hideTooltip);
+                };
+                
+                UI.elements.garlicCloves.forEach(clove => {
+                    setupOfferingTooltip(clove, "Drag to offer directly to the Garlic God");
+                });
+                
+                UI.elements.flowers.forEach(flower => {
+                    setupOfferingTooltip(flower, "Romantic flowers - enhances romance level");
+                });
+                
+                UI.elements.chocolates.forEach(chocolate => {
+                    setupOfferingTooltip(chocolate, "Luxurious chocolate - greatly enhances romance");
+                });
+            }
+            
+            function setupDragAndDrop() {
+                // Make items draggable
+                const setupDraggable = (elements, type) => {
+                    elements.forEach(element => {
+                        element.addEventListener('dragstart', (e) => {
+                            if (type !== 'garlic' && !element.classList.contains('unlocked')) {
+                                e.preventDefault();
+                                return;
+                            }
+                            e.dataTransfer.setData('text/plain', type);
+                            element.classList.add('dragging');
+                        });
+                        
+                        element.addEventListener('dragend', () => {
+                            element.classList.remove('dragging');
+                        });
+                    });
+                };
+                
+                setupDraggable(UI.elements.garlicCloves, 'garlic');
+                setupDraggable(UI.elements.flowers, 'flower');
+                setupDraggable(UI.elements.chocolates, 'chocolate');
+                
+                // Set up drop zone
+                UI.elements.garlicGod.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    e.dataTransfer.dropEffect = 'move';
+                });
+                
+                UI.elements.garlicGod.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    const data = e.dataTransfer.getData('text/plain');
+                    const draggingElement = document.querySelector('.dragging');
+                    
+                    if (draggingElement) {
+                        const rect = draggingElement.getBoundingClientRect();
+                        
+                        // Handle the offering effect
+                        GameMechanics.handleDraggedOffering(data, rect.left, rect.top);
+                        
+                        // Create replacement offering
+                        const offeringContainer = draggingElement.closest('.offering-type');
+                        const newOffering = document.createElement('div');
+                        newOffering.classList.add(data === 'garlic' ? 'garlic-clove' : 
+                                                data === 'flower' ? 'flower' : 'chocolate');
+                        newOffering.setAttribute('draggable', 'true');
+                        
+                        if (data === 'flower') {
+                            newOffering.innerHTML = draggingElement.innerHTML;
+                            newOffering.classList.add('unlocked');
+                        } else if (data === 'chocolate') {
+                            newOffering.classList.add('unlocked');
+                        }
+                        
+                        // Add event listeners to new offering
+                        if (data === 'garlic') {
+                            setupDraggable([newOffering], 'garlic');
+                            setupOfferingTooltip(newOffering, "Drag to offer directly to the Garlic God");
+                        } else if (data === 'flower') {
+                            setupDraggable([newOffering], 'flower');
+                            setupOfferingTooltip(newOffering, "Romantic flowers - enhances romance level");
+                        } else {
+                            setupDraggable([newOffering], 'chocolate');
+                            setupOfferingTooltip(newOffering, "Luxurious chocolate - greatly enhances romance");
+                        }
+                        
+                        // Remove dragged element and add new one
+                        draggingElement.remove();
+                        offeringContainer.appendChild(newOffering);
+                    }
+                });
+            }
+            
+            function setupOfferingTooltip(element, text) {
+                element.addEventListener('mouseenter', (e) => {
+                    UI.showTooltip(text, e.clientX, e.clientY - 30);
+                });
+                element.addEventListener('mouseleave', UI.hideTooltip);
+            }
+            
+            return {
+                initializeEventListeners
+            };
+        })();
+
+        // Game Initialization
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize game components
+            UI.initializeSVGs();
+            EventHandlers.initializeEventListeners();
+            GameMechanics.startGame();
         });
     </script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
 </body>
 </html>
-
