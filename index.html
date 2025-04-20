@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appease the Garlic God</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background-color: #222;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            max-width: 800px;
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: #ffcc00;
+            text-shadow: 0 0 10px rgba(255, 204, 0, 0.7);
+        }
+
+        .game-area {
+            position: relative;
+            height: 400px;
+            background: radial-gradient(#333, #111);
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            border: 3px solid #444;
+        }
+
+        .garlic-god {
+            position: absolute;
+            top: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .world {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            transition: all 0.5s ease;
+        }
+
+        .offerings {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .garlic-clove {
+            width: 40px;
+            height: 60px;
+            background-color: #f5f5dc;
+            border-radius: 50% 50% 30% 30%;
+            cursor: grab;
+            transition: transform 0.2s;
+        }
+
+        .garlic-clove:hover {
+            transform: scale(1.1);
+        }
+
+        .mood-meter {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 30px;
+            height: 200px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .mood-fill {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 50%;
+            background: linear-gradient(to top, #ff0000, #ffcc00);
+            transition: height 0.5s;
+        }
+
+        .message {
+            position: absolute;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            max-width: 80%;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 12px 20px;
+            font-size: 1rem;
+            font-family: inherit;
+            background-color: #4a6d31;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        button:hover {
+            background-color: #5e8b3f;
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: translateY(1px);
+        }
+        
+        button:disabled {
+            background-color: #333;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(-50%) rotate(0); }
+            25% { transform: translateX(-53%) rotate(-5deg); }
+            75% { transform: translateX(-47%) rotate(5deg); }
+        }
+
+        @keyframes glow {
+            0%, 100% { filter: drop-shadow(0 0 5px rgba(255, 204, 0, 0.7)); }
+            50% { filter: drop-shadow(0 0 20px rgba(255, 204, 0, 0.9)); }
+        }
+
+        @keyframes endOfWorld {
+            0% { transform: translateX(-50%) scale(1) rotate(0); }
+            25% { transform: translateX(-50%) scale(0.9) rotate(5deg); }
+            50% { transform: translateX(-50%) scale(0.8) rotate(-8deg); }
+            75% { transform: translateX(-50%) scale(0.7) rotate(10deg); }
+            100% { transform: translateX(-50%) scale(0) rotate(360deg); }
+        }
+        
+        @keyframes fadeInOut {
+            0% { opacity: 0; transform: translateX(-50%) translateY(10px); }
+            10% { opacity: 1; transform: translateX(-50%) translateY(0); }
+            90% { opacity: 1; transform: translateX(-50%) translateY(0); }
+            100% { opacity: 0; transform: translateX(-50%) translateY(-10px); }
+        }
+        
+        .offering-animation {
+            position: absolute;
+            transition: all 1s ease;
+        }
+
+        .angry {
+            animation: shake 0.5s infinite;
+        }
+
+        .pleased {
+            animation: glow 2s infinite;
+        }
+
+        .world-ending {
+            animation: endOfWorld 3s forwards;
+        }
+        
+        .apocalypse {
+            animation: shake 0.2s infinite;
+        }
+        
+        .dancing {
+            animation: shake 0.3s infinite;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>The Garlic God Demands Tribute</h1>
+        <div class="game-area">
+            <div class="garlic-god"></div>
+            <div class="world"></div>
+            <div class="offerings">
+                <div class="garlic-clove" draggable="true"></div>
+                <div class="garlic-clove" draggable="true"></div>
+                <div class="garlic-clove" draggable="true"></div>
+            </div>
+            <div class="mood-meter">
+                <div class="mood-fill"></div>
+            </div>
+            <div class="message">The world ends if the Garlic God is displeased! Act quickly!</div>
+        </div>
+        <div class="controls">
+            <button id="pray-button">Pray to the Garlic God</button>
+            <button id="offer-button">Offer Garlic</button>
+            <button id="dance-button">Perform the Garlic Dance</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Elements
+            const garlicGod = document.querySelector('.garlic-god');
+            const world = document.querySelector('.world');
+            const moodFill = document.querySelector('.mood-fill');
+            const message = document.querySelector('.message');
+            const prayButton = document.getElementById('pray-button');
+            const offerButton = document.getElementById('offer-button');
+            const danceButton = document.getElementById('dance-button');
+            const garlicCloves = document.querySelectorAll('.garlic-clove');
+            
+            // Game state
+            let mood = 50; // 0-100, starts at neutral 50
+            let worldEnding = false;
+            let moodDecayInterval;
+            let messages = [
+                "The Garlic God watches you with suspicion...",
+                "Offer tribute to appease the mighty Garlic God!",
+                "The world trembles as the Garlic God's patience wanes!",
+                "The Garlic God seems pleased with your devotion!",
+                "Your offerings have soothed the Garlic God... for now.",
+                "The scent of garlic fills the air. The god is pleased.",
+                "DOOM APPROACHES! The Garlic God is furious!",
+                "The Garlic God smiles upon you. The world is safe... for now."
+            ];
+
+            // Initialize SVG elements
+            initializeSVGs();
+            
+            // Start the mood decay
+            startMoodDecay();
+            
+            // Event listeners
+            prayButton.addEventListener('click', prayToGarlicGod);
+            offerButton.addEventListener('click', offerGarlic);
+            danceButton.addEventListener('click', performGarlicDance);
+            garlicGod.addEventListener('click', poke);
+            
+            // Make garlic cloves draggable
+            garlicCloves.forEach(clove => {
+                clove.addEventListener('dragstart', dragStart);
+            });
+            
+            garlicGod.addEventListener('dragover', dragOver);
+            garlicGod.addEventListener('drop', drop);
+            
+            // Functions
+            function initializeSVGs() {
+                // Create SVG for Garlic God
+                const garlicGodSVG = `
+                    <svg width="150" height="200" viewBox="0 0 150 200">
+                        <!-- Garlic body -->
+                        <ellipse cx="75" cy="100" rx="50" ry="70" fill="#f8f8f0" />
+                        <!-- Garlic top -->
+                        <path d="M75,30 Q90,10 105,30 Q120,50 115,70 Q95,90 75,85 Q55,90 35,70 Q30,50 45,30 Q60,10 75,30" fill="#e8e8d8" />
+                        <!-- Eyes -->
+                        <circle cx="55" cy="70" r="8" fill="#333" />
+                        <circle cx="95" cy="70" r="8" fill="#333" />
+                        <!-- Mouth (changes with mood) -->
+                        <path class="mouth" d="M50,120 Q75,${mood > 50 ? 100 : 140} 100,120" fill="none" stroke="#333" stroke-width="3" />
+                        <!-- Crown for the God -->
+                        <polygon points="45,40 75,20 105,40 95,55 85,40 75,55 65,40 55,55" fill="#ffcc00" />
+                    </svg>
+                `;
+                
+                // Create SVG for World
+                const worldSVG = `
+                    <svg width="200" height="100" viewBox="0 0 200 100">
+                        <!-- Earth -->
+                        <circle cx="100" cy="60" r="40" fill="#3498db" />
+                        <!-- Continents -->
+                        <path d="M70,40 Q90,30 110,45 Q130,60 140,40 Q160,50 130,80 Q100,90 70,70 Q60,50 70,40" fill="#27ae60" />
+                        <path d="M85,85 Q100,75 120,85 Q130,95 85,85" fill="#27ae60" />
+                        <!-- Clouds -->
+                        <ellipse cx="70" cy="30" rx="20" ry="10" fill="rgba(255,255,255,0.7)" />
+                        <ellipse cx="130" cy="25" rx="25" ry="12" fill="rgba(255,255,255,0.7)" />
+                    </svg>
+                `;
+                
+                garlicGod.innerHTML = garlicGodSVG;
+                world.innerHTML = worldSVG;
+                
+                updateMood(mood);
+            }
+            
+            function startMoodDecay() {
+                moodDecayInterval = setInterval(() => {
+                    updateMood(mood - 1);
+                    
+                    // Random messages
+                    if (Math.random() < 0.1) {
+                        const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+                        updateMessage(randomMessage);
+                    }
+                    
+                    // Check if world should end
+                    if (mood <= 0 && !worldEnding) {
+                        endWorld();
+                    }
+                }, 700);
+            }
+            
+            function updateMood(newMood) {
+                mood = Math.max(0, Math.min(100, newMood));
+                moodFill.style.height = `${mood}%`;
+                
+                // Update mouth in SVG based on mood
+                const mouth = document.querySelector('.mouth');
+                if (mouth) {
+                    mouth.setAttribute('d', `M50,120 Q75,${mood > 50 ? 100 : 140} 100,120`);
+                }
+                
+                // Update visual state
+                if (mood < 30) {
+                    garlicGod.classList.add('angry');
+                    garlicGod.classList.remove('pleased');
+                } else if (mood > 70) {
+                    garlicGod.classList.add('pleased');
+                    garlicGod.classList.remove('angry');
+                } else {
+                    garlicGod.classList.remove('angry', 'pleased');
+                }
+                
+                // Background changes with mood
+                document.querySelector('.game-area').style.background = 
+                    `radial-gradient(${mood > 70 ? '#4a6d31' : mood < 30 ? '#6d3131' : '#333'}, #111)`;
+            }
+            
+            function updateMessage(text) {
+                message.textContent = text;
+                message.style.animation = 'none';
+                setTimeout(() => {
+                    message.style.animation = 'fadeInOut 2s';
+                }, 10);
+            }
+            
+            function prayToGarlicGod() {
+                const moodIncrease = Math.floor(Math.random() * 10) + 5;
+                updateMood(mood + moodIncrease);
+                updateMessage("Your prayers echo through the realm. The Garlic God is listening.");
+                
+                // Disable button temporarily
+                prayButton.disabled = true;
+                setTimeout(() => {
+                    prayButton.disabled = false;
+                }, 3000);
+            }
+            
+            function offerGarlic() {
+                const moodIncrease = Math.floor(Math.random() * 15) + 10;
+                updateMood(mood + moodIncrease);
+                updateMessage("The scent of fresh garlic pleases the deity. The world feels safer.");
+                
+                // Create offering animation
+                const offering = document.createElement('div');
+                offering.classList.add('garlic-clove', 'offering-animation');
+                document.querySelector('.game-area').appendChild(offering);
+                
+                // Position it at the button
+                const buttonRect = offerButton.getBoundingClientRect();
+                const gameRect = document.querySelector('.game-area').getBoundingClientRect();
+                
+                offering.style.position = 'absolute';
+                offering.style.left = `${buttonRect.left - gameRect.left + buttonRect.width/2 - 20}px`;
+                offering.style.bottom = '0';
+                
+                // Animate it to the god
+                setTimeout(() => {
+                    offering.style.left = '50%';
+                    offering.style.transform = 'translateX(-50%)';
+                    offering.style.bottom = '60%';
+                    offering.style.opacity = '0';
+                }, 10);
+                
+                // Remove it after animation
+                setTimeout(() => {
+                    offering.remove();
+                }, 1000);
+                
+                // Disable button temporarily
+                offerButton.disabled = true;
+                setTimeout(() => {
+                    offerButton.disabled = false;
+                }, 3000);
+            }
+            
+            function performGarlicDance() {
+                const moodChange = Math.random() < 0.7 ? 
+                    Math.floor(Math.random() * 20) + 15 : // 70% chance of big success
+                    -Math.floor(Math.random() * 10) - 5;  // 30% chance of failure
+                    
+                updateMood(mood + moodChange);
+                
+                if (moodChange > 0) {
+                    updateMessage("Your enthusiastic garlic dance brings joy to the Garlic God!");
+                    danceButton.classList.add('dancing');
+                } else {
+                    updateMessage("The Garlic God is not impressed with your dance moves...");
+                }
+                
+                // Disable button temporarily
+                danceButton.disabled = true;
+                setTimeout(() => {
+                    danceButton.disabled = false;
+                    danceButton.classList.remove('dancing');
+                }, 3000);
+            }
+            
+            function poke() {
+                // Random mood change when poking the god
+                const randomChange = Math.random() < 0.3 ? 
+                    Math.floor(Math.random() * 10) + 5 : // 30% chance of pleasing
+                    -Math.floor(Math.random() * 15) - 5; // 70% chance of angering
+                
+                updateMood(mood + randomChange);
+                
+                if (randomChange > 0) {
+                    updateMessage("The Garlic God enjoys your gentle touch!");
+                } else {
+                    updateMessage("How DARE you poke the mighty Garlic God?!");
+                    garlicGod.classList.add('angry');
+                    setTimeout(() => {
+                        if (mood >= 30) garlicGod.classList.remove('angry');
+                    }, 2000);
+                }
+            }
+            
+            function endWorld() {
+                worldEnding = true;
+                clearInterval(moodDecayInterval);
+                
+                world.classList.add('world-ending');
+                updateMessage("THE GARLIC GOD IS DISPLEASED! THE WORLD ENDS!");
+                
+                // Shake everything
+                document.querySelector('.container').classList.add('apocalypse');
+                
+                // Reset game after animation completes
+                setTimeout(resetGame, 4000);
+            }
+            
+            function resetGame() {
+                worldEnding = false;
+                world.classList.remove('world-ending');
+                document.querySelector('.container').classList.remove('apocalypse');
+                updateMood(50);
+                updateMessage("The Garlic God grants you another chance. Don't waste it!");
+                startMoodDecay();
+            }
+            
+            // Drag and drop functions
+            function dragStart(e) {
+                e.dataTransfer.setData('text/plain', 'garlic');
+                e.target.classList.add('dragging');
+            }
+            
+            function dragOver(e) {
+                e.preventDefault();
+                e.dataTransfer.dropEffect = 'move';
+            }
+            
+            function drop(e) {
+                e.preventDefault();
+                const data = e.dataTransfer.getData('text/plain');
+                
+                if (data === 'garlic') {
+                    const moodIncrease = Math.floor(Math.random() * 20) + 10;
+                    updateMood(mood + moodIncrease);
+                    updateMessage("A personal offering! The Garlic God is deeply pleased!");
+                    
+                    // Create a new garlic clove to replace the dragged one
+                    const draggingClove = document.querySelector('.dragging');
+                    if (draggingClove) {
+                        draggingClove.classList.remove('dragging');
+                        
+                        // Animate the clove to the god then disappear
+                        const godRect = garlicGod.getBoundingClientRect();
+                        const cloveRect = draggingClove.getBoundingClientRect();
+                        
+                        draggingClove.style.position = 'absolute';
+                        draggingClove.style.top = `${cloveRect.top}px`;
+                        draggingClove.style.left = `${cloveRect.left}px`;
+                        draggingClove.style.transition = 'all 0.5s ease';
+                        draggingClove.style.zIndex = '1000';
+                        
+                        setTimeout(() => {
+                            draggingClove.style.top = `${godRect.top + godRect.height/2}px`;
+                            draggingClove.style.left = `${godRect.left + godRect.width/2}px`;
+                            draggingClove.style.transform = 'scale(0.5)';
+                            draggingClove.style.opacity = '0';
+                        }, 10);
+                        
+                        setTimeout(() => {
+                            const newClove = document.createElement('div');
+                            newClove.classList.add('garlic-clove');
+                            newClove.setAttribute('draggable', 'true');
+                            newClove.addEventListener('dragstart', dragStart);
+                            
+                            document.querySelector('.offerings').appendChild(newClove);
+                            draggingClove.remove();
+                        }, 500);
+                    }
+                }
+            }
+        });
+    </script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
+
